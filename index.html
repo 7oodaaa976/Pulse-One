@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulse One</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0a0b12;
+      --bg-soft:#121522;
+      --card:#141827;
+      --card-2:#0f1320;
+      --text:#ffffff;
+      --muted:#b8bfd3;
+      --line:rgba(255,255,255,.08);
+      --accent:#ff3b4d;
+      --accent-2:#ff7a59;
+      --gold:#ffd36b;
+      --shadow:0 20px 70px rgba(0,0,0,.35);
+      --radius:24px;
+      --container:1200px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:'Inter',sans-serif;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255,59,77,.18), transparent 30%),
+        radial-gradient(circle at 85% 10%, rgba(255,211,107,.12), transparent 25%),
+        linear-gradient(180deg,#090a11 0%,#0d1019 45%,#090a11 100%);
+      color:var(--text);
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      background-image:linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px);
+      background-size:42px 42px;
+      mask-image:radial-gradient(circle at center, black 35%, transparent 85%);
+      opacity:.35;
+      z-index:0;
+    }
+
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+    button{font:inherit}
+
+    .container{
+      width:min(calc(100% - 32px), var(--container));
+      margin-inline:auto;
+      position:relative;
+      z-index:1;
+    }
+
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:50;
+      backdrop-filter:blur(16px);
+      background:rgba(8,10,18,.58);
+      border-bottom:1px solid var(--line);
+    }
+
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      min-height:82px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      font-weight:800;
+      letter-spacing:.6px;
+    }
+
+    .brand-mark{
+      width:44px;
+      height:44px;
+      border-radius:14px;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      box-shadow:0 12px 32px rgba(255,59,77,.35);
+      font-size:20px;
+    }
+
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap:28px;
+      color:var(--muted);
+      font-size:14px;
+      font-weight:500;
+    }
+
+    .nav-links a:hover{color:#fff}
+
+    .nav-actions{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      min-height:54px;
+      padding:0 24px;
+      border-radius:999px;
+      border:1px solid transparent;
+      font-weight:700;
+      transition:.3s ease;
+      cursor:pointer;
+    }
+
+    .btn-primary{
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      color:#fff;
+      box-shadow:0 16px 40px rgba(255,59,77,.25);
+    }
+
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 22px 50px rgba(255,59,77,.34)}
+
+    .btn-secondary{
+      border-color:rgba(255,255,255,.14);
+      background:rgba(255,255,255,.03);
+      color:#fff;
+    }
+
+    .btn-secondary:hover{
+      background:rgba(255,255,255,.08);
+      border-color:rgba(255,255,255,.2);
+    }
+
+    .hero{
+      padding:88px 0 60px;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.08fr .92fr;
+      align-items:center;
+      gap:48px;
+    }
+
+    .eyebrow{
+      width:max-content;
+      max-width:100%;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:12px 18px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.08);
+      background:rgba(255,255,255,.04);
+      color:#ffe2a4;
+      font-size:13px;
+      font-weight:700;
+      letter-spacing:.4px;
+      margin-bottom:22px;
+    }
+
+    .eyebrow::before{
+      content:"";
+      width:9px;
+      height:9px;
+      border-radius:50%;
+      background:linear-gradient(135deg,#ffd36b,#ff9b59);
+      box-shadow:0 0 0 6px rgba(255,211,107,.1);
+    }
+
+    .hero h1{
+      font-size:clamp(40px,6vw,78px);
+      line-height:.96;
+      font-weight:900;
+      letter-spacing:-2px;
+      max-width:760px;
+    }
+
+    .hero h1 .grad{
+      background:linear-gradient(90deg,#fff 0%, #ffd36b 38%, #ff7a59 72%, #ff3b4d 100%);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .hero p{
+      margin-top:22px;
+      max-width:650px;
+      font-size:18px;
+      line-height:1.85;
+      color:var(--muted);
+    }
+
+    .hero-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:14px;
+      margin-top:32px;
+    }
+
+    .hero-stats{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+      margin-top:34px;
+    }
+
+    .stat{
+      background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));
+      border:1px solid var(--line);
+      border-radius:22px;
+      padding:22px;
+      box-shadow:var(--shadow);
+    }
+
+    .stat strong{
+      display:block;
+      font-size:28px;
+      font-weight:800;
+      margin-bottom:6px;
+    }
+
+    .stat span{
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .hero-visual{
+      position:relative;
+      min-height:620px;
+      display:grid;
+      place-items:center;
+    }
+
+    .orb{
+      position:absolute;
+      border-radius:50%;
+      filter:blur(18px);
+      opacity:.7;
+      animation:float 7s ease-in-out infinite;
+    }
+
+    .orb.one{
+      width:220px;height:220px;
+      background:rgba(255,59,77,.22);
+      top:50px;right:20px;
+    }
+
+    .orb.two{
+      width:180px;height:180px;
+      background:rgba(255,211,107,.16);
+      bottom:70px;left:0;
+      animation-delay:-2s;
+    }
+
+    .product-shell{
+      position:relative;
+      width:min(100%,520px);
+      aspect-ratio:1/1.08;
+      border-radius:38px;
+      background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow:0 35px 90px rgba(0,0,0,.45);
+      overflow:hidden;
+      isolation:isolate;
+    }
+
+    .product-shell::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:radial-gradient(circle at 30% 20%, rgba(255,211,107,.18), transparent 25%), linear-gradient(180deg, rgba(255,255,255,.08), transparent 22%, transparent 100%);
+      z-index:0;
+    }
+
+    .product-ring{
+      position:absolute;
+      inset:12%;
+      border-radius:50%;
+      border:1px solid rgba(255,255,255,.08);
+      z-index:0;
+    }
+
+    .product-image{
+      position:absolute;
+      inset:auto 50% 60px auto;
+      transform:translateX(50%);
+      width:72%;
+      aspect-ratio:1/1;
+      border-radius:32px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(255,255,255,.75), rgba(255,255,255,.18) 32%, transparent 33%),
+        radial-gradient(circle at 50% 55%, #1b2236 0%, #0e1320 58%, #090d18 100%);
+      box-shadow:
+        inset 0 0 0 1px rgba(255,255,255,.08),
+        inset 0 -30px 60px rgba(0,0,0,.35),
+        0 24px 70px rgba(0,0,0,.48);
+      display:grid;
+      place-items:center;
+      z-index:1;
+      animation:floatProduct 6s ease-in-out infinite;
+    }
+
+    .product-image::before{
+      content:"";
+      width:58%;
+      height:58%;
+      border-radius:24px;
+      background:linear-gradient(160deg,#2a3147,#101626);
+      box-shadow:
+        inset 0 0 0 1px rgba(255,255,255,.08),
+        0 10px 30px rgba(0,0,0,.35);
+      transform:rotate(-8deg);
+    }
+
+    .product-image::after{
+      content:"";
+      position:absolute;
+      width:22%;
+      height:22%;
+      border-radius:50%;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      box-shadow:0 0 0 12px rgba(255,59,77,.12), 0 18px 50px rgba(255,59,77,.3);
+    }
+
+    .floating-card{
+      position:absolute;
+      min-width:180px;
+      padding:18px 18px 16px;
+      border-radius:22px;
+      border:1px solid rgba(255,255,255,.1);
+      background:rgba(12,16,26,.82);
+      backdrop-filter:blur(14px);
+      box-shadow:var(--shadow);
+      z-index:2;
+      animation:float 6s ease-in-out infinite;
+    }
+
+    .floating-card small{
+      display:block;
+      color:var(--muted);
+      margin-bottom:8px;
+      font-size:12px;
+      text-transform:uppercase;
+      letter-spacing:1px;
+    }
+
+    .floating-card strong{
+      font-size:24px;
+      font-weight:800;
+      display:block;
+      margin-bottom:6px;
+    }
+
+    .floating-card p{
+      color:#d6dbeb;
+      font-size:13px;
+      line-height:1.6;
+    }
+
+    .card-a{top:60px;left:-24px}
+    .card-b{right:-22px;top:210px;animation-delay:-2s}
+    .card-c{bottom:50px;left:10px;animation-delay:-3.5s}
+
+    .brands{
+      padding:26px 0 74px;
+    }
+
+    .brands-wrap{
+      border:1px solid var(--line);
+      border-radius:26px;
+      background:rgba(255,255,255,.03);
+      padding:24px 26px;
+      display:grid;
+      grid-template-columns:220px 1fr;
+      gap:24px;
+      align-items:center;
+    }
+
+    .brands-title{
+      color:#dfe4f1;
+      font-weight:700;
+      font-size:15px;
+      line-height:1.7;
+    }
+
+    .brand-list{
+      display:grid;
+      grid-template-columns:repeat(5,1fr);
+      gap:16px;
+    }
+
+    .brand-pill{
+      min-height:72px;
+      border-radius:18px;
+      border:1px solid var(--line);
+      display:grid;
+      place-items:center;
+      color:#cad0e0;
+      font-weight:700;
+      letter-spacing:.4px;
+      background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));
+    }
+
+    .section{
+      padding:84px 0;
+    }
+
+    .section-head{
+      display:flex;
+      justify-content:space-between;
+      gap:28px;
+      align-items:end;
+      margin-bottom:38px;
+    }
+
+    .section-head .tag{
+      color:#ffcf86;
+      font-size:13px;
+      text-transform:uppercase;
+      letter-spacing:1.2px;
+      font-weight:800;
+      margin-bottom:14px;
+      display:block;
+    }
+
+    .section-head h2{
+      font-size:clamp(30px,4vw,52px);
+      line-height:1.04;
+      font-weight:900;
+      letter-spacing:-1.5px;
+      max-width:700px;
+    }
+
+    .section-head p{
+      max-width:420px;
+      color:var(--muted);
+      line-height:1.9;
+      font-size:16px;
+    }
+
+    .features-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:22px;
+    }
+
+    .feature-card{
+      position:relative;
+      padding:28px;
+      border-radius:28px;
+      border:1px solid var(--line);
+      background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      transition:.35s ease;
+    }
+
+    .feature-card:hover{transform:translateY(-8px);border-color:rgba(255,255,255,.16)}
+
+    .feature-icon{
+      width:62px;height:62px;border-radius:18px;
+      display:grid;place-items:center;
+      background:linear-gradient(135deg,rgba(255,59,77,.22),rgba(255,122,89,.18));
+      border:1px solid rgba(255,255,255,.1);
+      font-size:26px;
+      margin-bottom:22px;
+    }
+
+    .feature-card h3{
+      font-size:22px;
+      margin-bottom:14px;
+      font-weight:800;
+    }
+
+    .feature-card p{
+      color:var(--muted);
+      line-height:1.85;
+    }
+
+    .split{
+      display:grid;
+      grid-template-columns:.95fr 1.05fr;
+      gap:28px;
+      align-items:stretch;
+    }
+
+    .showcase-box,
+    .launch-box{
+      border:1px solid var(--line);
+      border-radius:30px;
+      overflow:hidden;
+      background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));
+      box-shadow:var(--shadow);
+    }
+
+    .showcase-media{
+      min-height:100%;
+      padding:34px;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(255,59,77,.18), transparent 30%),
+        radial-gradient(circle at 78% 25%, rgba(255,211,107,.14), transparent 24%),
+        linear-gradient(160deg,#11172a,#0b101c 58%, #090c16 100%);
+      display:grid;
+      place-items:center;
+    }
+
+    .device-frame{
+      width:min(100%,520px);
+      aspect-ratio:1.05/1;
+      border-radius:34px;
+      padding:16px;
+      background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.1);
+      box-shadow:0 30px 90px rgba(0,0,0,.5);
+    }
+
+    .device-screen{
+      width:100%;height:100%;border-radius:26px;
+      background:linear-gradient(145deg,#101628,#0d1220);
+      padding:24px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      gap:18px;
+      overflow:hidden;
+    }
+
+    .screen-top,
+    .screen-bottom{display:flex;gap:14px}
+    .screen-chip,.screen-card{
+      border:1px solid rgba(255,255,255,.08);
+      background:rgba(255,255,255,.04);
+      border-radius:18px;
+    }
+
+    .screen-chip{height:54px;flex:1}
+    .screen-card{flex:1;min-height:130px}
+    .screen-card.big{flex:1.5;background:linear-gradient(135deg,rgba(255,59,77,.16),rgba(255,122,89,.1))}
+
+    .launch-box{
+      padding:34px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      gap:24px;
+    }
+
+    .launch-step{
+      display:grid;
+      grid-template-columns:64px 1fr;
+      gap:18px;
+      align-items:start;
+      padding:20px;
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:22px;
+      background:rgba(255,255,255,.03);
+    }
+
+    .launch-step .num{
+      width:64px;height:64px;border-radius:20px;
+      display:grid;place-items:center;
+      font-size:22px;font-weight:900;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      box-shadow:0 16px 34px rgba(255,59,77,.26);
+    }
+
+    .launch-step h3{font-size:20px;margin-bottom:10px}
+    .launch-step p{color:var(--muted);line-height:1.8}
+
+    .pricing-wrap{
+      display:grid;
+      grid-template-columns:1fr 1.12fr;
+      gap:26px;
+      align-items:start;
+    }
+
+    .price-info,
+    .price-card{
+      border:1px solid var(--line);
+      border-radius:30px;
+      background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.02));
+      box-shadow:var(--shadow);
+    }
+
+    .price-info{padding:34px}
+    .price-info h3{font-size:30px;margin-bottom:16px}
+    .price-info p{color:var(--muted);line-height:1.9}
+
+    .check-list{margin-top:24px;display:grid;gap:14px}
+    .check-item{
+      display:flex;gap:12px;align-items:flex-start;
+      color:#dce1ef;
+    }
+
+    .check-item i{
+      width:22px;height:22px;border-radius:50%;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:grid;place-items:center;
+      font-style:normal;font-size:12px;font-weight:800;
+      flex-shrink:0;margin-top:3px;
+    }
+
+    .price-card{
+      padding:18px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .price-card::before{
+      content:"Most Popular";
+      position:absolute;
+      top:18px;right:-34px;
+      transform:rotate(32deg);
+      padding:8px 42px;
+      background:linear-gradient(135deg,var(--gold),#ff9f5a);
+      color:#18100a;
+      font-size:12px;
+      font-weight:900;
+      letter-spacing:.8px;
+    }
+
+    .price-inner{
+      border-radius:24px;
+      border:1px solid rgba(255,255,255,.08);
+      background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));
+      padding:30px;
+    }
+
+    .plan-chip{
+      display:inline-flex;
+      padding:10px 16px;
+      border-radius:999px;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.08);
+      color:#ffcf86;
+      font-size:12px;
+      font-weight:800;
+      letter-spacing:1px;
+      text-transform:uppercase;
+      margin-bottom:18px;
+    }
+
+    .price{
+      display:flex;align-items:flex-end;gap:10px;
+      margin-bottom:18px;
+    }
+
+    .price strong{font-size:62px;line-height:1;font-weight:900}
+    .price span{color:var(--muted);padding-bottom:10px}
+
+    .price-inner p{color:var(--muted);line-height:1.8;margin-bottom:24px}
+
+    .mini-specs{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:14px;
+      margin:24px 0 28px;
+    }
+
+    .mini-spec{
+      padding:16px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.08);
+      background:rgba(255,255,255,.03);
+    }
+
+    .mini-spec small{display:block;color:var(--muted);margin-bottom:8px}
+    .mini-spec strong{font-size:18px}
+
+    .testimonial{
+      padding:26px;
+      border:1px solid var(--line);
+      border-radius:28px;
+      background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));
+      margin-top:26px;
+      box-shadow:var(--shadow);
+    }
+
+    .stars{display:flex;gap:6px;margin-bottom:16px;color:#ffcf86}
+    .testimonial p{color:#dce1ef;line-height:1.9;font-size:17px}
+    .author{margin-top:18px;color:var(--muted);font-size:14px}
+
+    .cta{
+      padding:84px 0 110px;
+    }
+
+    .cta-box{
+      position:relative;
+      overflow:hidden;
+      border-radius:34px;
+      padding:54px;
+      border:1px solid rgba(255,255,255,.12);
+      background:
+        radial-gradient(circle at 20% 10%, rgba(255,211,107,.18), transparent 24%),
+        radial-gradient(circle at 85% 10%, rgba(255,59,77,.18), transparent 26%),
+        linear-gradient(140deg,#121827,#0d111d 58%, #090c15 100%);
+      box-shadow:0 30px 90px rgba(0,0,0,.42);
+    }
+
+    .cta-grid{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:24px;
+      align-items:center;
+    }
+
+    .cta h2{
+      font-size:clamp(30px,4vw,54px);
+      line-height:1.05;
+      font-weight:900;
+      letter-spacing:-1.5px;
+      margin-bottom:16px;
+    }
+
+    .cta p{color:var(--muted);line-height:1.9;max-width:680px}
+
+    .cta-form{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    .input{
+      flex:1 1 260px;
+      min-height:56px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.1);
+      background:rgba(255,255,255,.05);
+      padding:0 22px;
+      color:#fff;
+      outline:none;
+    }
+
+    .input::placeholder{color:#9ea7c1}
+
+    .reveal{
+      opacity:0;
+      transform:translateY(28px);
+      transition:opacity .8s ease, transform .8s ease;
+    }
+
+    .reveal.visible{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    .footer{
+      padding:24px 0 40px;
+      color:#97a0ba;
+      border-top:1px solid rgba(255,255,255,.06);
+    }
+
+    .footer-wrap{
+      display:flex;
+      justify-content:space-between;
+      gap:18px;
+      flex-wrap:wrap;
+    }
+
+    @keyframes float{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-14px)}
+    }
+
+    @keyframes floatProduct{
+      0%,100%{transform:translateX(50%) translateY(0)}
+      50%{transform:translateX(50%) translateY(-16px)}
+    }
+
+    @media (max-width: 1100px){
+      .hero-grid,
+      .split,
+      .pricing-wrap,
+      .cta-grid,
+      .section-head,
+      .brands-wrap{
+        grid-template-columns:1fr;
+      }
+
+      .section-head{align-items:start}
+      .brand-list{grid-template-columns:repeat(3,1fr)}
+      .hero-visual{min-height:540px}
+      .cta-form{justify-content:flex-start}
+    }
+
+    @media (max-width: 860px){
+      .nav-links{display:none}
+      .hero-stats,
+      .features-grid{
+        grid-template-columns:1fr;
+      }
+      .brand-list{grid-template-columns:repeat(2,1fr)}
+      .hero{padding-top:60px}
+      .hero-visual{min-height:500px}
+      .floating-card{min-width:160px}
+      .cta-box{padding:34px 22px}
+    }
+
+    @media (max-width: 640px){
+      .nav{min-height:72px}
+      .nav-actions .btn-secondary{display:none}
+      .btn{min-height:50px;padding:0 18px}
+      .hero h1{letter-spacing:-1px}
+      .hero p{font-size:16px}
+      .product-shell{border-radius:28px}
+      .product-image{width:78%}
+      .card-a{left:8px;top:18px}
+      .card-b{right:8px;top:170px}
+      .card-c{left:8px;bottom:18px}
+      .floating-card{min-width:unset;width:150px;padding:14px}
+      .launch-box,.price-info,.price-inner,.showcase-media{padding:22px}
+      .mini-specs{grid-template-columns:1fr}
+      .brand-list{grid-template-columns:1fr}
+      .footer-wrap{flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-mark">P</span>
+        <span>Pulse One</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#experience">Experience</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#launch">Launch</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#pricing" class="btn btn-secondary">View Pricing</a>
+        <a href="#launch" class="btn btn-primary">Pre-Order Now</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal visible">
+          <span class="eyebrow">New Generation Smart Device • Launch Edition 2026</span>
+          <h1>Meet the <span class="grad">future of premium performance</span> in one bold launch.</h1>
+          <p>
+            A cinematic landing page concept for showcasing a flagship product with elegant visuals,
+            premium storytelling, launch-ready sections, and smooth interactions that instantly feel luxury.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#launch" class="btn btn-primary">Reserve Your Unit</a>
+            <a href="#experience" class="btn btn-secondary">Explore Experience</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>4.9/5</strong>
+              <span>Early access feedback</span>
+            </div>
+            <div class="stat">
+              <strong>72h</strong>
+              <span>Priority shipping window</span>
+            </div>
+            <div class="stat">
+              <strong>+38%</strong>
+              <span>Higher performance boost</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="orb one"></div>
+          <div class="orb two"></div>
+
+          <div class="product-shell">
+            <div class="product-ring"></div>
+            <div class="product-image"></div>
+
+            <div class="floating-card card-a">
+              <small>Battery Power</small>
+              <strong>36h</strong>
+              <p>Built for long sessions, continuous work, and premium mobility.</p>
+            </div>
+
+            <div class="floating-card card-b">
+              <small>Launch Offer</small>
+              <strong>Free Care+</strong>
+              <p>Extended support and exclusive launch-only premium service.</p>
+            </div>
+
+            <div class="floating-card card-c">
+              <small>Ultra Display</small>
+              <strong>120Hz</strong>
+              <p>Fluid visuals with a luxurious cinematic viewing experience.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="brands">
+      <div class="container brands-wrap reveal">
+        <div class="brands-title">Trusted by creators, founders, premium studios, and launch partners worldwide.</div>
+        <div class="brand-list">
+          <div class="brand-pill">NOVA</div>
+          <div class="brand-pill">AURIX</div>
+          <div class="brand-pill">LUMEN</div>
+          <div class="brand-pill">VEXEL</div>
+          <div class="brand-pill">ORBIT</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="tag">Why it feels premium</span>
+            <h2>Designed to make the launch feel exclusive, modern, and unforgettable.</h2>
+          </div>
+          <p>
+            Every block is built to support product storytelling, showcase value fast, and push users smoothly toward pre-order or sign-up.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card reveal">
+            <div class="feature-icon">✦</div>
+            <h3>Luxury Visual Direction</h3>
+            <p>Bold gradients, dark premium surfaces, glowing accents, and floating cards that give the page a high-end product reveal feel.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">⚡</div>
+            <h3>Launch-Focused Structure</h3>
+            <p>Hero, feature highlights, showcase area, pricing, testimonials, and a strong call to action arranged for product conversion.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">⬢</div>
+            <h3>Smooth Premium Motion</h3>
+            <p>Subtle reveal animations, floating UI layers, soft shadows, and clean spacing create an experience that feels polished and expensive.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="container split">
+        <div class="showcase-box reveal">
+          <div class="showcase-media">
+            <div class="device-frame">
+              <div class="device-screen">
+                <div class="screen-top">
+                  <div class="screen-chip"></div>
+                  <div class="screen-chip"></div>
+                  <div class="screen-chip"></div>
+                </div>
+                <div class="screen-bottom">
+                  <div class="screen-card big"></div>
+                  <div class="screen-card"></div>
+                </div>
+                <div class="screen-bottom">
+                  <div class="screen-card"></div>
+                  <div class="screen-card"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="launch-box reveal">
+          <div class="launch-step">
+            <div class="num">1</div>
+            <div>
+              <h3>Build anticipation before launch day</h3>
+              <p>Use the hero section and trust messaging to frame the product as a must-have premium release from the first second.</p>
+            </div>
+          </div>
+
+          <div class="launch-step">
+            <div class="num">2</div>
+            <div>
+              <h3>Show the product in a cinematic way</h3>
+              <p>Feature blocks and showcase visuals keep attention high while highlighting the strongest reasons to buy.</p>
+            </div>
+          </div>
+
+          <div class="launch-step">
+            <div class="num">3</div>
+            <div>
+              <h3>Push visitors to take action</h3>
+              <p>Strategic pricing, urgency, and the final CTA section guide users naturally toward sign-up, reservation, or checkout.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="container pricing-wrap">
+        <div>
+          <div class="price-info reveal">
+            <span class="tag">Premium launch package</span>
+            <h3>Everything you need to present a flagship product like a top-tier brand.</h3>
+            <p>
+              This layout is ideal for tech products, luxury gadgets, digital launches, SaaS releases, fashion drops, and brand reveal campaigns.
+            </p>
+
+            <div class="check-list">
+              <div class="check-item"><i>✓</i><span>Premium cinematic hero section with layered visual depth</span></div>
+              <div class="check-item"><i>✓</i><span>Feature grid, showcase section, pricing block, and social proof</span></div>
+              <div class="check-item"><i>✓</i><span>Responsive layout ready for desktop, tablet, and mobile</span></div>
+              <div class="check-item"><i>✓</i><span>Clean HTML, CSS, and JavaScript for easy customization</span></div>
+            </div>
+          </div>
+
+          <div class="testimonial reveal">
+            <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+            <p>
+              “This style instantly feels like a real premium launch. Strong enough for a portfolio piece, and polished enough to inspire a real client project.”
+            </p>
+            <div class="author">Creative Director • Launch Campaign Review</div>
+          </div>
+        </div>
+
+        <div class="price-card reveal">
+          <div class="price-inner">
+            <span class="plan-chip">Launch Edition</span>
+            <div class="price">
+              <strong>$10</strong>
+              <span>/ starter concept</span>
+            </div>
+            <p>
+              A clean premium landing page structure you can adapt for any high-end product reveal, personal portfolio project, or client presentation.
+            </p>
+
+            <div class="mini-specs">
+              <div class="mini-spec">
+                <small>Delivery Style</small>
+                <strong>Luxury UI</strong>
+              </div>
+              <div class="mini-spec">
+                <small>Best For</small>
+                <strong>Product Launches</strong>
+              </div>
+              <div class="mini-spec">
+                <small>Code Stack</small>
+                <strong>HTML / CSS / JS</strong>
+              </div>
+              <div class="mini-spec">
+                <small>Experience</small>
+                <strong>Animated & Responsive</strong>
+              </div>
+            </div>
+
+            <a href="#launch" class="btn btn-primary" style="width:100%;">Start Your Launch</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="launch">
+      <div class="container">
+        <div class="cta-box reveal">
+          <div class="cta-grid">
+            <div>
+              <h2>Ready to launch your product with a premium first impression?</h2>
+              <p>
+                Customize the content, product name, pricing, visuals, and brand colors, then use this page as a strong portfolio project or a real launch concept.
+              </p>
+            </div>
+
+            <form class="cta-form" onsubmit="event.preventDefault(); showMessage();">
+              <input class="input" type="email" placeholder="Enter your email" required>
+              <button class="btn btn-primary" type="submit">Get Early Access</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-wrap">
+      <span>© 2026 Pulse One. Premium product launch concept.</span>
+    </div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach((el, index) => {
+      if (!el.classList.contains('visible')) {
+        el.style.transitionDelay = `${index * 0.06}s`;
+      }
+      observer.observe(el);
+    });
+
+    function showMessage(){
+      const button = document.querySelector('.cta-form button');
+      const original = button.textContent;
+      button.textContent = 'You are on the list';
+      button.style.pointerEvents = 'none';
+      setTimeout(() => {
+        button.textContent = original;
+        button.style.pointerEvents = 'auto';
+      }, 2400);
+    }
+  </script>
+</body>
+</html>
